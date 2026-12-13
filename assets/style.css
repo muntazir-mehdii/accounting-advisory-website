@@ -317,3 +317,140 @@ footer .base{border-top:1px solid #1d4335;margin-top:60px;padding-top:26px;displ
 
 
 .band img.bg{z-index:0}.band::before{z-index:1}.band .wrap{z-index:2}
+
+/* ---------- bottom pop-up ---------- */
+.promo{position:fixed;left:24px;bottom:24px;z-index:80;width:380px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(15,61,46,.22);padding:22px 22px 20px;transform:translateY(24px);opacity:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.promo.show{transform:none;opacity:1}
+.promo[hidden]{display:block;visibility:hidden}
+.promo-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:0;background:var(--mist);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.promo-x:hover{background:#e3ebe7}
+.promo-tag{display:inline-block;background:#eaf3ee;color:var(--pine);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.promo-title{font-size:20px;line-height:1.25;color:var(--ink);font-weight:500;letter-spacing:-.01em;margin:12px 30px 6px 0}
+.promo-text{font-size:15px;color:var(--muted);margin-bottom:16px}
+.promo-row{display:flex;align-items:center;gap:16px}
+.promo-row .btn{padding:12px 18px;font-size:15px}
+.promo-later{background:none;border:0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+.promo-later:hover{color:var(--ink)}
+
+/* ---------- mobile booking bar ---------- */
+.mbar{display:none}
+.chev{display:none}
+.m-cta{display:none}
+
+/* ---------- phone: app-like layout ---------- */
+@media (max-width:760px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  h2{font-size:30px}
+  .wrap{padding:0 20px}
+
+  /* header + full-screen menu */
+  header.nav .wrap{height:64px}
+  .logo .mark{width:30px;height:30px;font-size:13px;border-radius:7px}
+  .logo b{font-size:19px}
+  .actions .btn-dark{padding:9px 14px;font-size:14px}
+  nav.menu.open{position:fixed;top:64px;bottom:auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:#fff;z-index:60;left:0;right:0;padding:8px 20px 28px;overflow-y:auto;box-shadow:none;border:0;animation:sheet .25s ease}
+  nav.menu.open > a,nav.menu.open .dd-btn{font-size:22px;font-weight:400;letter-spacing:-.01em;padding:16px 0;width:100%;border-bottom:1px solid var(--line)}
+  nav.menu.open .dd{width:100%}
+  nav.menu.open .dd svg{display:none}
+  nav.menu.open .m-cta{display:flex;width:100%;margin-top:24px;padding:16px;font-size:16px;border:0;color:#fff}
+  @keyframes sheet{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  body.menu-open{overflow:hidden}
+
+  /* hero */
+  .hero{padding:0 12px}
+  .hero .panel{padding:40px 20px 20px;border-radius:22px;gap:32px}
+  .hero h1{font-size:34px;line-height:1.12}
+  .hero p{font-size:17px;margin:16px 0 26px}
+  .hero .cta-row{flex-direction:column;align-items:stretch;gap:16px}
+  .hero .cta-row .btn{padding:16px;border-radius:10px}
+  .hero .text-link{align-self:center}
+  .device{border-radius:16px}
+  .dev-top{padding:14px 16px}
+  .dev-top img{width:40px;height:40px}
+  .dev-main{padding:16px}
+  .dev-days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px 12px;padding:0 16px 2px;scrollbar-width:none}
+  .dev-days::-webkit-scrollbar{display:none}
+  .dev-days button{flex:0 0 64px;scroll-snap-align:start;border-radius:12px;padding:10px 0}
+  .dev-slots a,.dev-slots span{border-radius:10px;padding:12px 0;font-size:14px}
+
+  /* facts as swipeable chips */
+  .facts{border:0}
+  .facts .wrap{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:18px 20px;scrollbar-width:none}
+  .facts .wrap::-webkit-scrollbar{display:none}
+  .facts span,.facts span:first-child,.facts span:nth-child(4){flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
+
+  /* intro */
+  .intro{gap:24px}
+  p.big{font-size:22px}
+
+  /* services: tappable list in a rounded card */
+  .svc-index{display:block}
+  .svc-list{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+  .svc-row{grid-template-columns:1fr 20px;gap:2px 12px;padding:16px 18px;align-items:center}
+  .svc-row:last-child{border-bottom:0}
+  .svc-row:hover{padding-left:18px}
+  .svc-row h3{font-size:18px;font-weight:500;grid-column:1}
+  .svc-row p{font-size:14.5px;grid-column:1;line-height:1.45}
+  .svc-row .chev{display:block;grid-column:2;grid-row:1 / span 2;color:var(--muted)}
+  section.mist h2{margin-bottom:28px!important}
+
+  /* cross-border band */
+  .band{min-height:0;padding:72px 0!important}
+  .band::before{background:linear-gradient(180deg,rgba(10,42,31,.78),rgba(10,42,31,.92))}
+  .band ul{gap:8px}
+
+  /* steps: swipe cards */
+  .process{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border:0;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .process::-webkit-scrollbar{display:none}
+  .process div{flex:0 0 78%;scroll-snap-align:start;background:var(--mist);border-radius:16px;padding:22px}
+  .process div::before{display:none}
+  .process h3{font-size:20px}
+
+  /* insights: swipe carousel */
+  .head-row{align-items:baseline}
+  .posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .posts::-webkit-scrollbar{display:none}
+  .post{flex:0 0 82%;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;padding-bottom:18px}
+  .post img{border-radius:0;margin-bottom:14px;aspect-ratio:16/10}
+  .post .cat,.post h3,.post p{padding:0 16px;display:block}
+  .post h3{font-size:19px}
+
+  /* closing */
+  .closing{display:block;margin:0 12px 12px;border-radius:22px;overflow:hidden;min-height:0}
+  .closing img{display:none}
+  .closing .copy{padding:44px 22px}
+  .closing .btn{width:100%;padding:16px;border-radius:10px}
+
+  /* footer */
+  footer{padding:52px 0 110px;font-size:15px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:30px 20px}
+  footer .cols > div:first-child{grid-column:1 / -1}
+  footer .base{margin-top:36px;font-size:13px}
+
+  /* inner pages */
+  .page-hero{padding:56px 0 48px}
+  .page-hero h1{font-size:36px}
+  .page-hero p{font-size:17px}
+  .svc-item{padding:28px 0}
+  .svc-item h3{font-size:23px}
+  .book-box{border-radius:16px;padding:20px}
+  .book-box .btn{border-radius:10px}
+  .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .days button{flex:0 0 64px;border-radius:12px}
+  .slots button,.opt button{border-radius:10px}
+  .login{border-radius:16px}
+  .aside{border-radius:16px}
+
+  /* pop-up becomes a bottom sheet */
+  .promo{left:10px;right:10px;bottom:10px;width:auto;border-radius:20px;padding:20px}
+  .promo-row .btn{flex:1;padding:14px;border-radius:10px}
+
+  /* sticky booking bar */
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;align-items:center;justify-content:space-between;gap:12px;background:var(--forest);color:#fff;border-radius:16px;padding:12px 12px 12px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .mbar.show{transform:none}
+  .mbar b{display:block;font-size:15px;font-weight:600}
+  .mbar span{font-size:13px;color:var(--mint)}
+  .mbar .btn{padding:11px 22px;border-radius:10px;font-size:15px}
+}

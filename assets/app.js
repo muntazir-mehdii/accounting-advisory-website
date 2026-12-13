@@ -7,9 +7,30 @@ burger.addEventListener('click', () => {
   menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', menu.classList.contains('open'));
 });
-const ann = document.getElementById('announce');
-if (sessionStorage.getItem('ng-announce') === 'closed') ann.remove();
-document.querySelector('[data-close-announce]')?.addEventListener('click', () => { ann.remove(); sessionStorage.setItem('ng-announce', 'closed'); });
+document.body.classList.toggle('menu-open', false);
+burger.addEventListener('click', () => document.body.classList.toggle('menu-open', menu.classList.contains('open')));
+
+// bottom pop-up (replaces the old top bar) + mobile booking bar
+const promo = document.getElementById('promo');
+const mbar = document.getElementById('mbar');
+const onBookPage = !!document.getElementById('booking');
+const promoClosed = () => sessionStorage.getItem('ng-promo') === 'closed';
+function closePromo() {
+  promo.classList.remove('show');
+  sessionStorage.setItem('ng-promo', 'closed');
+  setTimeout(() => { promo.hidden = true; updateBar(); }, 300);
+}
+promo.querySelectorAll('[data-close-promo]').forEach(b => b.addEventListener('click', closePromo));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && promo.classList.contains('show')) closePromo(); });
+if (!promoClosed() && !onBookPage) {
+  setTimeout(() => { promo.hidden = false; requestAnimationFrame(() => promo.classList.add('show')); updateBar(); }, 2500);
+}
+function updateBar() {
+  const past = window.scrollY > 520;
+  const promoOpen = promo.classList.contains('show');
+  mbar.classList.toggle('show', past && !promoOpen && !onBookPage);
+}
+window.addEventListener('scroll', updateBar, { passive: true });
 
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
@@ -156,3 +177,7 @@ if (cf) cf.addEventListener('submit', e => {
   cf.classList.add('hide');
   document.getElementById('contact-done').classList.remove('hide');
 });
+
+// next opening in the mobile bar
+const mn = document.querySelector('.mbar-next');
+if (mn) { const o = openings(1)[0]; mn.textContent = `Next open: ${DAYS[o.di].toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' })}, ${o.t}`; }

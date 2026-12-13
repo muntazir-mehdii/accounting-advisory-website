@@ -13,31 +13,53 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f6b4f'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="announce" id="announce"><div class="wrap">
+  <p>Personal tax season is coming. Book your return review before the spring rush. <a href="book-a-consultation.html?service=Personal and Corporate Tax">Pick a time</a></p>
+  <button type="button" aria-label="Close announcement" data-close-announce>&times;</button>
+</div></div>
 <header class="nav"><div class="wrap">
-  <a href="index.html" class="logo"><b>Northgate</b><span>Accounting &amp; Advisory</span></a>
-  <nav class="menu"><a href="services.html" class="">Services</a><a href="cross-border-services.html" class="">Cross border</a><a href="client-portal.html" class="">Client portal</a><a href="book-a-consultation.html" class="btn btn-white">Book a consultation</a></nav>
+  <a href="index.html" class="logo"><span class="mark">N</span><b>Northgate</b><span class="sub">Accounting &amp; Advisory</span></a>
+  <nav class="menu"><div class="dd"><a href="services.html" class="dd-btn ">Services <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="dd-panel"><div class="dd-grid"><a href="services.html#accounting-bookkeeping"><b>Accounting and Bookkeeping</b><small>Monthly books done on time, so you always know where cash stands.</small></a><a href="services.html#personal-corporate-tax"><b>Personal and Corporate Tax</b><small>T1 and T2 returns, plus planning before the year ends, not after.</small></a><a href="cross-border-services.html"><b>Cross Border Services</b><small>Canadian and U.S. returns prepared together, so they agree.</small></a><a href="services.html#fractional-cfo"><b>Fractional CFO and Controller</b><small>Senior finance help a few days a month, without a full-time salary.</small></a><a href="services.html#fpa"><b>Financial Planning and Analysis</b><small>Budgets and forecasts you can actually run the business from.</small></a><a href="services.html#erp"><b>ERP and Finance Systems</b><small>Picking, setting up and cleaning up the software your finance team uses.</small></a><a href="services.html#controls-risk"><b>Internal Controls and Risk</b><small>Simple checks that protect cash and stop small errors growing.</small></a><a href="services.html#business-advisory"><b>Business Advisory</b><small>A second opinion before you hire, borrow, buy or sell.</small></a></div></div></div><a href="cross-border-services.html" class="">Cross border</a><a href="index.html#insights">Resources</a><a href="book-a-consultation.html#message">Contact</a><a href="client-portal.html" class="m-only">Client login</a></nav>
+  <div class="actions">
+    <a href="client-portal.html" class="hdr-login">Client login</a>
+    <a href="services.html" class="btn btn-soft">Our services</a>
+    <a href="book-a-consultation.html" class="btn btn-dark">Book a consultation</a>
+  </div>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <main>
 
-<section class="hero">
-  <img class="bg" src="assets/img/hero.jpg" alt="Advisors meeting with a client around a table">
-  <div class="wrap">
+<section class="hero"><div class="panel">
+  <div class="hero-copy">
     <h1 class="load">Accounting, tax and advice for Alberta businesses and families</h1>
     <p class="load">Bookkeeping, tax returns and financial planning from one team. If you earn or own anything in the U.S., we handle that side too.</p>
     <div class="cta-row load">
-      <a href="book-a-consultation.html" class="btn btn-white">Book a free consultation</a>
-      <a href="services.html" class="btn btn-line">See what we do</a>
+      <a href="book-a-consultation.html" class="btn btn-dark">Book a free consultation</a>
+      <a href="services.html" class="btn btn-glass">See what we do</a>
     </div>
   </div>
-</section>
+  <div class="device load" id="hero-booking">
+    <div class="dev-side">
+      <img src="assets/img/consult.jpg" alt="An advisor on a call with a client">
+      <b>Free consultation</b>
+      <span>30 minutes, phone or video</span>
+      <span>Times in Mountain Time</span>
+    </div>
+    <div class="dev-main">
+      <div class="dev-head"><b>Pick a time that suits you</b><span class="next"></span></div>
+      <div class="dev-days"></div>
+      <div class="dev-slots"></div>
+    </div>
+  </div>
+</div></section>
 
-<div class="slotbar"><div class="wrap"><div class="inner" id="next-opening">
-  <div class="when"><div class="cal"><small>Dec</small><b>15</b></div>
-    <div><div class="label">Next free 30 minute consultation</div><div class="time">Tuesday, 9:30 AM MT</div></div></div>
-  <div class="more-times"></div>
-  <a class="btn btn-primary" href="book-a-consultation.html">Book this time</a>
-</div></div></div>
+<div class="facts"><div class="wrap">
+  <span><b>Personal and corporate</b> tax returns</span>
+  <span><b>Canada and U.S.</b> returns together</span>
+  <span><b>Fixed fees</b> agreed up front</span>
+  <span><b>Secure portal</b> for documents</span>
+  <span><b>Free</b> first consultation</span>
+</div></div>
 
 <section><div class="wrap intro">
   <p class="big">Most people come to us with a box of receipts, a letter from CRA, or a business that has outgrown its spreadsheet. We sort the numbers out first. Then we help you plan the year ahead.</p>
@@ -75,7 +97,7 @@
   </div>
 </div></section>
 
-<section class="mist"><div class="wrap">
+<section class="mist" id="insights"><div class="wrap">
   <div class="head-row"><h2>Resources and insights</h2><a class="link" href="services.html">Browse all topics</a></div>
   <div class="posts">
     <article class="post"><img src="assets/img/post-tax.jpg" alt="Calculator on top of tax papers"><span class="cat">Tax</span><h3>Salary or dividends: how to pay yourself from your corporation</h3><p>The trade-offs for owner-managers, in plain language.</p></article>

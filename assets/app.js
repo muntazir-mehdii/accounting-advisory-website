@@ -1,16 +1,15 @@
-// header: transparent over the photo, solid once you scroll
+// header
 const header = document.querySelector('header.nav');
 const menu = document.querySelector('nav.menu');
-const setSolid = () => header.classList.toggle('solid', window.scrollY > 30 || menu.classList.contains('open'));
-window.addEventListener('scroll', setSolid, { passive: true });
-setSolid();
-
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 const burger = document.querySelector('.burger');
 burger.addEventListener('click', () => {
   menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', menu.classList.contains('open'));
-  setSolid();
 });
+const ann = document.getElementById('announce');
+if (sessionStorage.getItem('ng-announce') === 'closed') ann.remove();
+document.querySelector('[data-close-announce]')?.addEventListener('click', () => { ann.remove(); sessionStorage.setItem('ng-announce', 'closed'); });
 
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
@@ -37,17 +36,26 @@ const openings = n => {
 };
 const bookUrl = o => `book-a-consultation.html?d=${o.di}&t=${encodeURIComponent(o.t)}`;
 
-// ---- home: next opening strip ----
-const bar = document.getElementById('next-opening');
-if (bar) {
-  const [first, ...rest] = openings(3);
-  const day = DAYS[first.di];
-  bar.querySelector('.cal small').textContent = day.toLocaleDateString('en-CA', { month: 'short' });
-  bar.querySelector('.cal b').textContent = day.getDate();
-  bar.querySelector('.time').textContent = `${day.toLocaleDateString('en-CA', { weekday: 'long' })}, ${first.t} MT`;
-  bar.querySelector('a.btn').href = bookUrl(first);
-  bar.querySelector('.more-times').innerHTML = 'Also open: ' + rest.map(o =>
-    `<a class="link" href="${bookUrl(o)}">${DAYS[o.di].toLocaleDateString('en-CA', { weekday: 'short' })} ${o.t}</a>`).join(' &nbsp; ');
+// ---- home: live booking widget in the hero ----
+const hb = document.getElementById('hero-booking');
+if (hb) {
+  const daysEl = hb.querySelector('.dev-days'), slotsEl = hb.querySelector('.dev-slots');
+  const first = openings(1)[0];
+  hb.querySelector('.next').textContent = `Next open: ${DAYS[first.di].toLocaleDateString('en-CA', { weekday: 'long', month: 'short', day: 'numeric' })}, ${first.t}`;
+  const render = di => {
+    daysEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('sel', i === di));
+    slotsEl.innerHTML = TIMES.slice(0, 6).map(t => isTaken(di, t)
+      ? `<span aria-label="${t}, booked">${t}</span>`
+      : `<a href="${bookUrl({ di, t })}">${t}</a>`).join('');
+  };
+  DAYS.slice(0, 5).forEach((day, di) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<small>${day.toLocaleDateString('en-CA', { weekday: 'short' })}</small><b>${day.getDate()}</b>`;
+    b.addEventListener('click', () => render(di));
+    daysEl.appendChild(b);
+  });
+  render(first.di < 5 ? first.di : 0);
 }
 
 // ---- booking page ----
